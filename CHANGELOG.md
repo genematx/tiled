@@ -15,6 +15,7 @@ Write the date in place of the "Unreleased" in the case a new version is release
 - When a data source is updated, only the assets that it does not have yet
   are checked to be in readable storage. An asset that it already has was
   checked when it was registered, and is checked again whenever it is read.
+
 ### Added
 
 - `DELETE /api/v1/stream/close/{path}` accepts `recursive=true`, which closes
@@ -22,6 +23,10 @@ Write the date in place of the "Unreleased" in the case a new version is release
   responds with the number of streams closed. In the Python client, this is
   `node.close_stream(recursive=True)`. Descendants that never received an
   update (new data, or a new child node) and have no subscriber are skipped.
+- A server with an in-memory SQLite catalog logs a warning at startup:
+  concurrent writes to such a catalog can fail or be silently lost, because
+  all requests share one database connection. This is not new behavior; the
+  docstring of `tiled.catalog.in_memory` now explains it too.
 
 ## v0.2.25 (2026-12-21)
 
